@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>GEMBA NOTES</title>
+
+  <!-- PWA: rutas relativas para funcionar en cualquier subcarpeta -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Única dependencia: docx (generación de Word en cliente) + FileSaver (descarga) -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+
+  <!-- Vídeo de la cámara trasera a pantalla completa -->
+  <video id="video" autoplay playsinline muted></video>
+
+  <!-- Canvas oculto para capturar frames -->
+  <canvas id="canvas" hidden></canvas>
+
+  <!-- Capa superior: título + campos de sesión -->
+  <header class="top-bar">
+    <h1 class="app-title">Gemba Notes <span id="app-version">V4</span></h1>
+    <div class="session-fields">
+      <input id="cliente" type="text" placeholder="Cliente" autocomplete="off">
+      <input id="titulo" type="text" placeholder="Título / sesión" autocomplete="off">
+    </div>
+  </header>
+
+  <!-- Indicador de grabación -->
+  <div id="indicador-rec" class="rec-indicator" hidden>
+    <span class="rec-dot"></span> Grabando… <span id="interim-text"></span>
+  </div>
+
+  <!-- Log de eventos capturados (en orden) -->
+  <section id="log" class="log" aria-live="polite">
+    <div class="log-header">
+      <span>Capturas: <strong id="contador">0</strong></span>
+      <button id="btn-toggle-log" type="button" title="Mostrar/ocultar log">▾</button>
+    </div>
+    <ul id="lista-eventos"></ul>
+  </section>
+
+  <!-- Controles principales (zona del pulgar) -->
+  <footer class="controls">
+    <div class="main-buttons">
+      <button id="btn-foto" type="button" class="btn-big btn-foto">📷<span>Foto</span></button>
+      <button id="btn-grabar" type="button" class="btn-big btn-grabar">🎙️<span>Grabar</span></button>
+    </div>
+    <div class="secondary-buttons">
+      <button id="btn-word" type="button" class="btn-small">⬇️ Word (.docx)</button>
+      <button id="btn-compartir" type="button" class="btn-small">📤 WhatsApp</button>
+      <button id="btn-reset" type="button" class="btn-small btn-danger">🗑️ Reiniciar</button>
+    </div>
+  </footer>
+
+  <!-- Avisos al usuario -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
