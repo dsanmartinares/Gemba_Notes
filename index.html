@@ -26,17 +26,12 @@
 
   <!-- Capa superior: título + campos de sesión -->
   <header class="top-bar">
-    <h1 class="app-title">Gemba Notes <span id="app-version">V4</span></h1>
+    <h1 class="app-title">Gemba Notes <span id="app-version">V5</span></h1>
     <div class="session-fields">
       <input id="cliente" type="text" placeholder="Cliente" autocomplete="off">
       <input id="titulo" type="text" placeholder="Título / sesión" autocomplete="off">
     </div>
   </header>
-
-  <!-- Indicador de grabación -->
-  <div id="indicador-rec" class="rec-indicator" hidden>
-    <span class="rec-dot"></span> Grabando… <span id="interim-text"></span>
-  </div>
 
   <!-- Log de eventos capturados (en orden) -->
   <section id="log" class="log" aria-live="polite">
@@ -49,13 +44,17 @@
 
   <!-- Controles principales (zona del pulgar) -->
   <footer class="controls">
+    <!-- Entrada de nota por teclado -->
+    <div class="nota-row">
+      <input id="input-nota" type="text" placeholder="Escribe una nota y pulsa Añadir…" autocomplete="off" enterkeyhint="done">
+      <button id="btn-nota" type="button" class="btn-nota">✏️ Añadir</button>
+    </div>
     <div class="main-buttons">
-      <button id="btn-foto" type="button" class="btn-big btn-foto">📷<span>Foto</span></button>
-      <button id="btn-grabar" type="button" class="btn-big btn-grabar">🎙️<span>Grabar</span></button>
+      <button id="btn-foto" type="button" class="btn-big btn-foto">📷<span>Hacer foto</span></button>
     </div>
     <div class="secondary-buttons">
       <button id="btn-word" type="button" class="btn-small">⬇️ Word (.docx)</button>
-      <button id="btn-compartir" type="button" class="btn-small">📤 WhatsApp</button>
+      <button id="btn-compartir" type="button" class="btn-small">📤 Compartir</button>
       <button id="btn-reset" type="button" class="btn-small btn-danger">🗑️ Reiniciar</button>
     </div>
   </footer>

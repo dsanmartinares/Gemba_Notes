@@ -1,6 +1,6 @@
 # GEMBA NOTES — PWA de observación de campo
 
-App web instalable en Android para capturar observaciones Gemba intercalando **fotos** y **notas de voz transcritas**, en el orden exacto en que ocurren, y exportarlo todo a un **Word (.docx)** o enviarlo por **WhatsApp**. Sin backend: todo funciona en el navegador.
+App web instalable en Android para capturar observaciones Gemba intercalando **fotos** y **notas de texto**, en el orden exacto en que ocurren, y exportarlo todo a un **Word (.docx)** o compartirlo. Sin backend: todo funciona en el navegador.
 
 ## Archivos
 

@@ -4,7 +4,7 @@
    instalable y funcione sin conexión.
    ============================================================ */
 
-const CACHE_NAME = 'gemba-notes-v4';
+const CACHE_NAME = 'gemba-notes-v5';
 
 // Rutas relativas al scope del SW → funciona en cualquier subcarpeta
 const APP_SHELL = [
